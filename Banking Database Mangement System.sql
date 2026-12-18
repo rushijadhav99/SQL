@@ -1,4 +1,3 @@
-show databases;
 create database BankingDB;
 use BankingDB;
 CREATE TABLE Customers
@@ -7,13 +6,16 @@ CREATE TABLE Customers
     FirstName VARCHAR(50),
     LastName VARCHAR(50),
     Email VARCHAR(100),
-    Phone VARCHAR(15),
-    );
-C
+    Phone VARCHAR(15)
+);
 
+describe Customers;
 
-use BankingDB;
-
+CREATE TABLE Accounts (
+    AccountID INT,
+    AccountType VARCHAR(20),
+    Balance DECIMAL(10,2)
+);
 CREATE TABLE Transactions (
     TransactionID INT,
     TransactionDate DATE,
@@ -36,3 +38,60 @@ CREATE TABLE Loans (
     StartDate DATE,
     EndDate DATE
 );
+ALTER TABLE Customers
+ADD dateofbirth DATE;
+
+ALTER TABLE Customers
+MODIFY Phone VARCHAR(20);
+
+ALTER TABLE Accounts
+ADD CONSTRAINT chk_MinBalance
+CHECK (Balance >= 1000);
+
+DROP TABLE AccountBranches;
+
+ALTER TABLE Customers
+ADD PRIMARY KEY (CustomerID);
+
+ALTER TABLE Accounts
+ADD CustomerID INT;
+
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_Customers
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(CustomerID);
+
+ALTER TABLE Customers
+MODIFY FirstName VARCHAR(50) NOT NULL;
+
+ALTER TABLE Customers
+ADD CONSTRAINT uq_Email UNIQUE (Email);
+
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_Customers
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(CustomerID);
+
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_Branches
+FOREIGN KEY (BranchID)
+REFERENCES Branches(BranchID);
+
+ALTER TABLE Transactions
+ADD CONSTRAINT FK_Transactions_Accounts
+FOREIGN KEY (AccountID)
+REFERENCES Accounts(AccountID);
+
+ALTER TABLE Loans
+ADD CONSTRAINT FK_Loans_Customers
+FOREIGN KEY (CustomerID)
+REFERENCES Customers(CustomerID);
+
+USE BankingDB;
+
+SHOW CREATE TABLE Customers;
+SHOW CREATE TABLE Accounts;
+SHOW CREATE TABLE Transactions;
+SHOW CREATE TABLE Branches;
+SHOW CREATE TABLE Loans;
+
