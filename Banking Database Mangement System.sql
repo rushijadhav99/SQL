@@ -136,38 +136,231 @@ INSERT INTO Accounts
 VALUES
 (201,101,'Savings',25000);
 
-SET SQL_SAFE_UPDATES=0;
+SELECT * FROM ACCOUNTS;
 
 UPDATE Customers
 SET Phone='9999999999'
 WHERE CustomerID=101;
 
+select * from customers;
+
 UPDATE Customers
 SET Email='rahul.sharma@gmail.com'
 WHERE CustomerID=101;
 
-SELECT * FROM Customers
-WHERE CustomerID = 101;
+-- Insert 4 Records into Customers Table
+INSERT INTO Customers
+(CustomerID, FirstName, LastName, Email, Phone, DateOfBirth)
+VALUES
+(102, 'Priya', 'Patil', 'priya@gmail.com', '9988776655', '2000-09-20'),
+(103, 'Amit', 'Patel', 'amit.patel@gmail.com', '9876500001', '1995-06-18'),
+(104, 'Sneha', 'Joshi', 'sneha.joshi@gmail.com', '9876500002', '1997-09-12'),
+(105, 'Rohan', 'Kulkarni', 'rohan.k@gmail.com', '9876500003', '1993-11-25');
 
-DELETE FROM Transactions
-WHERE TransactionID = 302;
+-- Insert 4 Records into Accounts Table
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(202, 102, 'Current', 40000),
+(203, 103, 'Savings', 35000),
+(204, 104, 'Current', 60000),
+(205, 105, 'Savings', 45000);
 
-SELECT * FROM Transactions;
+-- Insert 5 Records into Transactions Table
+INSERT INTO Transactions
+(TransactionID, AccountID, TransactionDate, Amount, TransactionType)
+VALUES
+(301, 201, '2025-05-10', 5000, 'Deposit'),
+(302, 202, '2025-05-11', 2500, 'Withdraw'),
+(303, 203, '2025-05-12', 10000, 'Deposit'),
+(304, 204, '2025-05-13', 3000, 'Withdraw'),
+(305, 205, '2025-05-14', 7000, 'Deposit');
 
-DELETE FROM Accounts
-WHERE AccountID = 202;
+-- Insert 5 Records into Branches Table
+INSERT INTO Branches
+(BranchID, BranchName, BranchAddress, BranchPhone)
+VALUES
+(1, 'Mumbai Branch', 'Andheri, Mumbai', '0221111111'),
+(2, 'Pune Branch', 'Shivaji Nagar, Pune', '0202222222'),
+(3, 'Nashik Branch', 'College Road, Nashik', '0253222222'),
+(4, 'Nagpur Branch', 'Sitabuldi, Nagpur', '0712333333'),
+(5, 'Navi Mumbai Branch', 'Vashi, Navi Mumbai', '0224444444');
 
-SELECT * FROM Accounts;
 
--- 1. delete transaction record with transactionid 302
-delete from transactions where transactionid = 302;
 
--- 2. delete account record with accountid 202
-delete from accounts where accountid = 202;
+-- Insert 5 Records into Loans Table
+INSERT INTO Loans
+(LoanID, LoanAmount, InterestRate, StartDate, EndDate, CustomerID)
+VALUES
+(301, 500000, 8.50, '2025-01-15', '2030-01-15', 101),
+(302, 300000, 9.25, '2025-02-10', '2028-02-10', 102),
+(303, 750000, 8.75, '2025-03-20', '2032-03-20', 103),
+(304, 250000, 10.00, '2025-04-05', '2029-04-05', 104),
+(305, 1000000, 7.95, '2025-05-12', '2035-05-12', 105);
+alter table Customers
+drop column birthofdate;
 
--- 3. verify remaining transaction records
-select * from transactions;
+SELECT * FROM Customers;
 
--- 4. verify remaining account records
-select * from accounts;
+SELECT FirstName, LastName, Email, Phone
+FROM Customers;
+
+SELECT AccountID, AccountType, Balance
+FROM Accounts;
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings';
+
+SELECT *
+FROM Accounts
+WHERE Balance > 25000;
+
+SELECT *
+FROM Transactions
+WHERE Amount BETWEEN 5000 AND 20000;
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,103);
+
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'R%';
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Current';
+
+SELECT *
+FROM Accounts
+WHERE Balance < 15000;
+
+SELECT *
+FROM Transactions
+WHERE Amount BETWEEN 1000 AND 10000;
+
+SELECT *
+FROM Customers
+WHERE CustomerID IN (104, 105);
+
+SELECT *
+FROM Customers
+WHERE LastName LIKE 'S%';
+
+SELECT *
+FROM Customers
+ORDER BY FirstName ASC;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC;
+
+SELECT DISTINCT AccountType
+FROM Accounts;
+
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 3;
+
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 2;
+
+select *
+FROM Customers
+ORDER BY LastName ASC;
+
+SELECT *
+FROM Transactions
+ORDER BY Amount DESC
+LIMIT 5;
+
+SELECT DISTINCT TransactionType
+FROM Transactions;
+
+SELECT *
+FROM Transactions
+ORDER BY TransactionID ASC
+LIMIT 4 OFFSET 3;
+
+SELECT *
+FROM Customers
+WHERE Phone IS NULL;
+
+SELECT *
+FROM Customers
+WHERE Email IS NOT NULL;
+
+SELECT *
+FROM Customers
+WHERE Email IS NULL;
+
+SELECT *
+FROM Accounts
+WHERE Balance IS NOT NULL;
+
+SELECT AccountID,
+       Balance,
+       CASE
+           WHEN Balance >= 50000 THEN 'Premium Account'
+           WHEN Balance >= 25000 THEN 'Standard Account'
+           ELSE 'Basic Account'
+       END AS AccountCategory
+FROM Accounts;
+
+SELECT
+    TransactionID,
+    AccountID,
+    TransactionType,
+    Amount,
+    CASE
+        WHEN Amount > 10000 THEN 'High Transaction'
+        WHEN Amount BETWEEN 5000 AND 10000 THEN 'Medium Transaction'
+        ELSE 'Low Transaction'
+    END AS TransactionCategory
+FROM Transactions;
+
+SELECT AccountID,
+       Balance,
+       RANK() OVER (ORDER BY Balance DESC) AS BalanceRank
+FROM Accounts;
+
+SELECT TransactionID,
+       Amount,
+       SUM(Amount) OVER (ORDER BY TransactionDate) AS RunningTotal
+FROM Transactions;
+
+SELECT TransactionID,
+       Amount,
+       AVG(Amount) OVER () AS AverageTransaction
+FROM Transactions;
+
+SELECT
+    CustomerID,
+    SUM(Balance) AS TotalBalance,
+    RANK() OVER (
+        ORDER BY SUM(Balance) DESC
+    ) AS CustomerRank
+FROM Accounts
+GROUP BY CustomerID;
+
+SELECT
+    AccountID,
+    CustomerID,
+    Balance,
+    SUM(Balance) OVER (
+        ORDER BY AccountID
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    ) AS RunningTotal
+FROM Accounts
+ORDER BY AccountID;
+
+SELECT
+    TransactionID,
+    AccountID,
+    Amount,
+    MAX(Amount) OVER () AS MaximumTransactionAmount
+FROM Transactions;
 
