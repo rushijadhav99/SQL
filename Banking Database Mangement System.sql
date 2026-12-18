@@ -16,21 +16,25 @@ CREATE TABLE Accounts (
     AccountType VARCHAR(20),
     Balance DECIMAL(10,2)
 );
+
 CREATE TABLE Transactions (
     TransactionID INT,
     TransactionDate DATE,
     Amount DECIMAL(10,2),
     TransactionType VARCHAR(20)
 );
+
 CREATE TABLE Branches (
     BranchID INT,
     BranchName VARCHAR(100),
     BranchAddress VARCHAR(200),
     BranchPhone VARCHAR(15)
 );
+
 CREATE TABLE AccountBranches ( 
 		AssignmentDate DATE
 );
+
 CREATE TABLE Loans (
     LoanID INT,
     LoanAmount DECIMAL(10,2),
@@ -38,8 +42,17 @@ CREATE TABLE Loans (
     StartDate DATE,
     EndDate DATE
 );
+
+Describe Accounts;
+Describe Transactions;
+describe Branches;
+describe AccountBranches;
+describe Loans;
+
 ALTER TABLE Customers
-ADD dateofbirth DATE;
+ADD DateOfBirth DATE;
+
+describe Customers;
 
 ALTER TABLE Customers
 MODIFY Phone VARCHAR(20);
@@ -55,7 +68,6 @@ ADD PRIMARY KEY (CustomerID);
 
 ALTER TABLE Accounts
 ADD CustomerID INT;
-
 ALTER TABLE Accounts
 ADD CONSTRAINT FK_Accounts_Customers
 FOREIGN KEY (CustomerID)
@@ -67,15 +79,34 @@ MODIFY FirstName VARCHAR(50) NOT NULL;
 ALTER TABLE Customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
 
-ALTER TABLE Accounts
-ADD CONSTRAINT FK_Accounts_Customers
-FOREIGN KEY (CustomerID)
-REFERENCES Customers(CustomerID);
 
+#########################################
+-- Add Primary Keys
 ALTER TABLE Accounts
-ADD CONSTRAINT FK_Accounts_Branches
-FOREIGN KEY (BranchID)
-REFERENCES Branches(BranchID);
+ADD CONSTRAINT PK_Accounts
+PRIMARY KEY (AccountID);
+
+ALTER TABLE Transactions
+ADD CONSTRAINT PK_Transactions
+PRIMARY KEY (TransactionID);
+
+ALTER TABLE Branches
+ADD CONSTRAINT PK_Branches
+PRIMARY KEY (BranchID);
+
+ALTER TABLE Loans
+ADD CONSTRAINT PK_Loans
+PRIMARY KEY (LoanID);
+
+-- Add Required Columns
+
+
+ALTER TABLE Transactions
+ADD AccountID INT;
+
+ALTER TABLE Loans
+ADD CustomerID INT;
+
 
 ALTER TABLE Transactions
 ADD CONSTRAINT FK_Transactions_Accounts
@@ -87,11 +118,56 @@ ADD CONSTRAINT FK_Loans_Customers
 FOREIGN KEY (CustomerID)
 REFERENCES Customers(CustomerID);
 
-USE BankingDB;
+ALTER TABLE Accounts
+ADD BranchID INT;
 
-SHOW CREATE TABLE Customers;
-SHOW CREATE TABLE Accounts;
-SHOW CREATE TABLE Transactions;
-SHOW CREATE TABLE Branches;
-SHOW CREATE TABLE Loans;
+ALTER TABLE Accounts
+ADD CONSTRAINT FK_Accounts_Branches
+FOREIGN KEY (BranchID)
+REFERENCES Branches(BranchID);
+
+INSERT INTO Customers
+(CustomerID, FirstName, LastName, Email, Phone, DateOfBirth)
+VALUES
+(101,'Rahul','Sharma','rahul@gmail.com','9876543210','1998-04-15');
+
+INSERT INTO Accounts
+(AccountID, CustomerID, AccountType, Balance)
+VALUES
+(201,101,'Savings',25000);
+
+SET SQL_SAFE_UPDATES=0;
+
+UPDATE Customers
+SET Phone='9999999999'
+WHERE CustomerID=101;
+
+UPDATE Customers
+SET Email='rahul.sharma@gmail.com'
+WHERE CustomerID=101;
+
+SELECT * FROM Customers
+WHERE CustomerID = 101;
+
+DELETE FROM Transactions
+WHERE TransactionID = 302;
+
+SELECT * FROM Transactions;
+
+DELETE FROM Accounts
+WHERE AccountID = 202;
+
+SELECT * FROM Accounts;
+
+-- 1. delete transaction record with transactionid 302
+delete from transactions where transactionid = 302;
+
+-- 2. delete account record with accountid 202
+delete from accounts where accountid = 202;
+
+-- 3. verify remaining transaction records
+select * from transactions;
+
+-- 4. verify remaining account records
+select * from accounts;
 
