@@ -197,16 +197,11 @@ VALUES
 (303, 750000, 8.75, '2025-03-20', '2032-03-20', 103),
 (304, 250000, 10.00, '2025-04-05', '2029-04-05', 104),
 (305, 1000000, 7.95, '2025-05-12', '2035-05-12', 105);
-alter table Customers
-drop column birthofdate;
 
-SELECT * FROM Customers;
+select * from customers;
 
 SELECT FirstName, LastName, Email, Phone
 FROM Customers;
-
-SELECT AccountID, AccountType, Balance
-FROM Accounts;
 
 SELECT *
 FROM Accounts
@@ -229,26 +224,6 @@ FROM Customers
 WHERE FirstName LIKE 'R%';
 
 SELECT *
-FROM Accounts
-WHERE AccountType = 'Current';
-
-SELECT *
-FROM Accounts
-WHERE Balance < 15000;
-
-SELECT *
-FROM Transactions
-WHERE Amount BETWEEN 1000 AND 10000;
-
-SELECT *
-FROM Customers
-WHERE CustomerID IN (104, 105);
-
-SELECT *
-FROM Customers
-WHERE LastName LIKE 'S%';
-
-SELECT *
 FROM Customers
 ORDER BY FirstName ASC;
 
@@ -268,23 +243,6 @@ SELECT *
 FROM Transactions
 LIMIT 5 OFFSET 2;
 
-select *
-FROM Customers
-ORDER BY LastName ASC;
-
-SELECT *
-FROM Transactions
-ORDER BY Amount DESC
-LIMIT 5;
-
-SELECT DISTINCT TransactionType
-FROM Transactions;
-
-SELECT *
-FROM Transactions
-ORDER BY TransactionID ASC
-LIMIT 4 OFFSET 3;
-
 SELECT *
 FROM Customers
 WHERE Phone IS NULL;
@@ -292,14 +250,6 @@ WHERE Phone IS NULL;
 SELECT *
 FROM Customers
 WHERE Email IS NOT NULL;
-
-SELECT *
-FROM Customers
-WHERE Email IS NULL;
-
-SELECT *
-FROM Accounts
-WHERE Balance IS NOT NULL;
 
 SELECT AccountID,
        Balance,
@@ -309,18 +259,6 @@ SELECT AccountID,
            ELSE 'Basic Account'
        END AS AccountCategory
 FROM Accounts;
-
-SELECT
-    TransactionID,
-    AccountID,
-    TransactionType,
-    Amount,
-    CASE
-        WHEN Amount > 10000 THEN 'High Transaction'
-        WHEN Amount BETWEEN 5000 AND 10000 THEN 'Medium Transaction'
-        ELSE 'Low Transaction'
-    END AS TransactionCategory
-FROM Transactions;
 
 SELECT AccountID,
        Balance,
@@ -336,31 +274,79 @@ SELECT TransactionID,
        Amount,
        AVG(Amount) OVER () AS AverageTransaction
 FROM Transactions;
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'A%';
 
-SELECT
-    CustomerID,
-    SUM(Balance) AS TotalBalance,
-    RANK() OVER (
-        ORDER BY SUM(Balance) DESC
-    ) AS CustomerRank
+SELECT *
+FROM Customers
+WHERE Email LIKE '%gmail%';
+
+SELECT *
+FROM Customers
+WHERE LastName LIKE '%kar';
+
+select * from customers where FirstName like 'r%';
+select * from customers where email like '%yahoo%';
+select * from customers where LastName like 'p%';
+select * from customers where phone like '%99';
+
+SELECT *
 FROM Accounts
-GROUP BY CustomerID;
+WHERE AccountType IN ('Savings', 'Current');
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit', 'Withdrawal');
+SELECT *
+FROM Customers
+WHERE CustomerID IN (101,102,105);
 
-SELECT
-    AccountID,
-    CustomerID,
-    Balance,
-    SUM(Balance) OVER (
-        ORDER BY AccountID
-        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
-    ) AS RunningTotal
+desc transactions;
+select * from accounts where AccountType in ('Salary','Savings');
+select * from transactions where TransactionType in ('Payment','Deposit');
+select * from customers where CustomerID in (103,104);
+select * from accounts where AccountID in (101,102,103,104);
+
+SELECT *
+FROM Customers
+ORDER BY LastName ASC;
+SELECT *
 FROM Accounts
-ORDER BY AccountID;
+ORDER BY Balance DESC;
+SELECT *
+FROM Transactions
+ORDER BY TransactionDate DESC;
 
-SELECT
-    TransactionID,
-    AccountID,
-    Amount,
-    MAX(Amount) OVER () AS MaximumTransactionAmount
-FROM Transactions;
+select * from customers order by FirstName asc;
+select * from accounts order by AccountType asc;
+select * from transactions order by Amount desc;
+select * from customers order by DateOfBirth asc;
 
+SELECT *
+FROM Accounts
+ORDER BY Balance DESC
+LIMIT 5;
+SELECT *
+FROM Customers
+LIMIT 3;
+SELECT *
+FROM Transactions
+LIMIT 5 OFFSET 3;
+
+select * from transactions order by Amount desc limit 3;
+select * from customers limit 4;
+select * from accounts limit 3 offset 2;
+select * from transactions order by TransactionDate desc limit 5;
+
+SELECT *
+FROM Accounts
+WHERE AccountType = 'Savings'
+ORDER BY Balance DESC;
+SELECT *
+FROM Customers
+WHERE FirstName LIKE 'S%'
+LIMIT 5;
+SELECT *
+FROM Transactions
+WHERE TransactionType IN ('Deposit','Withdrawal')
+ORDER BY TransactionDate DESC;
